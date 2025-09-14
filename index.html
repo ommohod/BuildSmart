@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BuildSmart Home</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+
+  <style>
+    /* ===== Shopify-like Clean & Simple Theme ===== */
+
+    :root{
+      /* Light base */
+      --bg1:#f7f7f8;
+      --bg2:#ffffff;
+      --bg3:#ffffff;
+
+      /* Surfaces */
+      --glass-bg:#ffffff;       /* turn “glass” into plain white card */
+      --glass-border:#e5e7eb;   /* neutral gray border */
+      --glass-highlight:#ffffff;
+
+      /* Text */
+      --txt:#111827;            /* on light */
+      --txt-inv:#111827;        /* dark text (header/top on white) */
+
+      /* Actions (primary green, subdued secondary) */
+      --accent:#10b981;         /* primary */
+      --accent-2:#111827;       /* secondary text/outline */
+      --ok:#10b981;
+      --ok-700:#059669;
+      --link:#0ea5e9;
+      --focus:#10b981;          /* visible focus */
+      --danger:#ef4444;
+
+      --shadow: 0 6px 18px rgba(17,24,39,0.08);
+      --radius: 12px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;
+      color: var(--txt);
+      background: var(--bg1);
+    }
+
+    /* Card utility (formerly “glass”) */
+    .glass{
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Header */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      color: var(--txt);
+      padding: 14px 20px;
+      font-size: clamp(18px,2.2vw,26px);
+      font-weight: 700;
+      letter-spacing: .2px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#ffffff;
+      border-bottom:1px solid #e5e7eb;
+    }
+
+    /* Top Bar */
+    .top-bar{
+      position: sticky;
+      top: 56px;
+      z-index: 999;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      color: var(--txt);
+      background:#ffffff;
+      border-bottom:1px solid #e5e7eb;
+    }
+    .top-left{
+      display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+      font-size: 14px;
+      opacity: .95;
+    }
+    .search-wrap{
+      display:flex; gap:8px; align-items:center; flex:1; max-width: 680px;
+    }
+    .top-bar input[type="text"]{
+      flex:1;
+      min-width: 180px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background:#ffffff;
+      color: #111827;
+      outline: none;
+    }
+    .top-actions{display:flex; gap:10px; align-items:center}
+
+    /* Buttons */
+    .btn{
+      border: 1px solid transparent;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color:#ffffff;
+      background: var(--accent);
+      box-shadow: 0 2px 6px rgba(16,185,129,0.25);
+      cursor: pointer;
+      transition: transform .12s ease, filter .12s ease, background .12s ease, border-color .12s ease;
+      font-weight: 600;
+      outline-offset: 2px;
+    }
+    .btn:hover{ transform: translateY(-1px); filter: saturate(1.03); background:#0eb27a; }
+    .btn:active{ transform: translateY(0); }
+
+    .btn.secondary{
+      background:#ffffff;
+      color: var(--accent-2);
+      border:1px solid #d1d5db;
+      box-shadow:none;
+    }
+    .btn.secondary:hover{ border-color:#9ca3af; }
+
+    .btn.ghost{
+      background: transparent;
+      color:#111827;
+      border: none;
+      box-shadow:none;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .btn.ok{
+      background: var(--ok);
+      color:#ffffff;
+    }
+    .btn.ok:hover{ background: var(--ok-700); }
+    .btn.red{
+      background: var(--danger);
+      color:#ffffff;
+    }
+
+    .cart-icon{
+      position: relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:42px; height:42px;
+      border-radius: 12px;
+      border:1px solid #e5e7eb;
+      background:#f3f4f6;
+      color:#111827;
+      cursor:pointer;
+    }
+    .cart-count{
+      position:absolute; top:-6px; right:-6px;
+      background: #ef4444;
+      color:#fff;
+      min-width: 20px; height:20px;
+      border-radius: 999px;
+      display:grid; place-items:center;
+      font-size: 12px; font-weight:700;
+      padding: 0 6px;
+      border:2px solid #ffffff;
+    }
+
+    /* Nav */
+    nav{
+      position: sticky;
+      top: 106px;
+      z-index: 998;
+      padding: 10px 16px;
+    }
+    .nav-inner.glass{
+      padding:10px;
+    }
+    #categoryList{
+      display:flex; gap:8px; flex-wrap: wrap; margin-top: 10px;
+    }
+    #categoryList .btn{
+      background:#f3f4f6;
+      color:#111827;
+      border:1px solid #e5e7eb;
+    }
+    #categoryList .btn:hover{
+      background:#e5e7eb;
+    }
+    .hidden{display:none}
+
+    /* Hero Carousel */
+    .carousel{
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      aspect-ratio: 16/6;
+      min-height: 160px;
+    }
+    .carousel.glass{
+      background:#ffffff;
+      border:1px solid #e5e7eb;
+    }
+    .carousel img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:none;
+    }
+    .carousel img.active{display:block}
+    .carousel .dots{
+      position:absolute; left:50%; bottom:10px; transform:translateX(-50%);
+      display:flex; gap:8px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: #e5e7eb;
+      border:1px solid #cbd5e1;
+      cursor:pointer;
+    }
+    .dot.active{background:#94a3b8}
+
+    /* Container */
+    .container{
+      width:min(1200px,92%);
+      margin: 16px auto 40px;
+      display:flex; flex-direction:column; gap:16px;
+    }
+
+    /* Filters */
+    .filters.glass{
+      padding: 12px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content: space-between;
+      background:#ffffff;
+      border:1px solid #e5e7eb;
+    }
+    .filters-group{
+      display:flex; gap:10px; flex-wrap: wrap; align-items:center;
+    }
+    .filters select, .filters input[type="number"]{
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background:#ffffff;
+      color:#111827;
+      min-width: 140px;
+      outline:none;
+    }
+    .filters label{color:#374151; opacity:1; font-size:14px}
+
+    /* Product Grid */
+    .product-list{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+      gap:18px;
+    }
+    .product{
+      overflow:hidden;
+      display:flex; flex-direction:column; gap:10px;
+      padding: 12px;
+      background:#ffffff;
+      border:1px solid #e5e7eb;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+      transition: box-shadow .16s ease, transform .06s ease, border-color .16s ease;
+      color:#111827;
+    }
+    .product:hover{
+      box-shadow: 0 6px 18px rgba(17,24,39,0.08);
+      border-color:#d1d5db;
+      transform: translateY(-1px);
+    }
+    .product img{
+      width:100%;
+      height:170px;
+      object-fit: contain;
+      border-radius: 12px;
+      background:#f9fafb;
+      border:1px solid #e5e7eb;
+    }
+    .product h4{
+      margin: 4px 0 0;
+      font-size: 18px;
+      color: #111827;
+    }
+    .product p{
+      margin: 0;
+      color: #374151;
+      opacity: 1;
+      font-size: 14px;
+    }
+    .price{
+      font-size: 20px; font-weight: 800; color:#111827;
+    }
+    .card-actions{
+      display:flex; gap:8px; margin-top:auto;
+    }
+    .add-to-cart{
+      background: var(--accent);
+      color:#ffffff;
+    }
+    .add-to-cart:hover{ background:#0eb27a; }
+    .buy-now{
+      background:#ffffff;
+      color:#111827;
+      border:1px solid #d1d5db;
+    }
+    .buy-now:hover{ border-color:#9ca3af; }
+
+    /* Footer */
+    footer{
+      color:#4b5563;
+      text-align:center;
+      padding: 24px 16px 60px;
+      border-top:1px solid #e5e7eb;
+      background:#f9fafb;
+    }
+    footer a{color: var(--link); text-decoration:none}
+    footer a:hover{text-decoration:underline}
+
+    /* Popup */
+    .popup-backdrop{
+      position: fixed; inset:0;
+      background: rgba(0,0,0,0.45);
+      display:none; place-items:center;
+      z-index: 2000;
+    }
+    .popup{
+      width: min(420px,92%);
+      padding: 18px;
+      text-align:center;
+      color:#111827;
+      background:#ffffff;
+      border:1px solid #e5e7eb;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .popup h2{margin: 8px 0 4px; color:#111827}
+    .popup p{margin: 6px 0 12px; color:#374151}
+    .popup button{width:100%}
+
+    /* Focus visibility */
+    :focus-visible{
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    /* Small screens */
+    @media (max-width:600px){
+      .top-left{display:none}
+      .top-bar{top: 52px}
+      nav{top: 104px}
+      .carousel{aspect-ratio: 16/9}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome Popup -->
+  <div id="popupBackdrop" class="popup-backdrop">
+    <div id="welcomePopup" class="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+      <h2 id="popupTitle">Welcome to BuildSmart!</h2>
+      <p>You have successfully logged in.</p>
+      <button class="btn ok" onclick="closePopup()">OK</button>
+    </div>
+  </div>
+
+  <header>BuildSmart</header>
+
+  <div class="top-bar">
+    <div class="top-left">
+      <i class="fas fa-location-dot"></i>
+      <span aria-label="Shipping location">Shipping to: Pune, 411030</span>
+    </div>
+
+    <div class="search-wrap" role="search">
+      <input type="text" id="searchInput" placeholder="Search building materials…" aria-label="Search products"/>
+      <button id="searchBtn" class="btn secondary" aria-label="Search">Search</button>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn ghost">Services</button>
+      <button class="btn red" onclick="logout()">Log Out</button>
+      <div class="cart-icon" onclick="viewCart()" aria-label="View cart" title="View cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-inner glass">
+      <button id="showCategories" class="btn secondary" aria-expanded="false" aria-controls="categoryList">
+        Categories
+      </button>
+      <div id="categoryList" class="hidden" role="list">
+        <button class="btn secondary" onclick="filterCategory('all')">All</button>
+        <button class="btn secondary" onclick="filterCategory('cement')">Cement</button>
+        <button class="btn secondary" onclick="filterCategory('bricks')">Bricks</button>
+        <button class="btn secondary" onclick="filterCategory('steel')">Steel</button>
+        <button class="btn secondary" onclick="filterCategory('aggregates')">Aggregates</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Carousel -->
+    <div class="carousel glass" id="carousel">
+      <img src="hero1.jpg" alt="Premium building materials" class="active" loading="eager" />
+      <img src="hero2.jpg" alt="Fast delivery and service" loading="lazy" />
+      <img src="hero3.jpeg" alt="Trusted brands and quality" loading="lazy" />
+      <div class="dots" id="carouselDots" aria-label="Carousel pagination"></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters glass">
+      <div class="filters-group">
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="cement">Cement</option>
+          <option value="bricks">Bricks</option>
+          <option value="steel">Steel</option>
+          <option value="aggregates">Aggregates</option>
+        </select>
+
+        <label for="sortBy">Sort</label>
+        <select id="sortBy" aria-label="Sort products">
+          <option value="relevance">Relevance</option>
+          <option value="priceAsc">Price: Low to High</option>
+          <option value="priceDesc">Price: High to Low</option>
+          <option value="nameAsc">Name: A to Z</option>
+        </select>
+      </div>
+
+      <div class="filters-group">
+        <label for="minPrice">Min</label>
+        <input type="number" id="minPrice" placeholder="Min Price" inputmode="numeric" />
+        <label for="maxPrice">Max</label>
+        <input type="number" id="maxPrice" placeholder="Max Price" inputmode="numeric" />
+        <button class="btn ok" onclick="applyFilters()">Apply Filters</button>
+        <button class="btn secondary" onclick="resetFilters()">Reset</button>
+      </div>
+    </div>
+
+    <!-- Products -->
+    <section class="product-list" id="productList" aria-live="polite"></section>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 BuildSmart. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+  </footer>
+
+  <script>
+    // Data
+    const products = [
+      { id: 1, name: "UltraTech Cement", category: "cement", price: 1000, image: "ultratech_cement.png", description: "Trusted Quality" },
+      { id: 2, name: "Mud Bricks", category: "bricks", price: 470, image: "bricks.png", description: "Size: 9in x 4in x 3in" },
+      { id: 3, name: "Steel Rods", category: "steel", price: 1200, image: "steel_rods.png", description: "High Strength" },
+      { id: 4, name: "Aggregates Material", category: "aggregates", price: 8000, image: "ag.png", description: "High Strength" },
+      { id: 5, name: "River Sand", category: "aggregates", price: 800, image: "rs.webp", description: "High Strength" },
+      { id: 6, name: "Concrete Blocks", category: "bricks", price: 15, image: "cb.png", description: "High Strength" },
+      { id: 7, name: "Concrete Blocks", category: "bricks", price: 20, image: "cb.png", description: "High Strength" }
+    ];
+
+    // State
+    let state = {
+      category: 'all',
+      minPrice: 0,
+      maxPrice: Infinity,
+      sortBy: 'relevance',
+      query: ''
+    };
+
+    // Utils
+    const $ = (sel) => document.querySelector(sel);
+
+    // Debounce helper
+    function debounce(fn, delay=250){
+      let t; return (...args)=>{ clearTimeout(t); t=setTimeout(()=>fn(...args), delay); };
+    }
+
+    // Display products
+    function displayProducts(list = products){
+      const productList = $("#productList");
+      if(!list.length){
+        productList.innerHTML = `
+          <div class="glass" style="padding:16px;">
+            No products matched the current filters. Try adjusting filters or clearing search.
+          </div>
+        `;
+        return;
+      }
+      productList.innerHTML = list.map(product => `
+        <article class="product glass">
+          <img src="${product.image}" alt="${product.name}" loading="lazy" width="320" height="170" />
+          <h4>${product.name}</h4>
+          <p>${product.description}</p>
+          <p class="price">₹${product.price.toLocaleString("en-IN")}</p>
+          <div class="card-actions">
+            <button class="btn add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+            <button class="btn buy-now" onclick="buyNow(${product.id})">Buy Now</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Category chips
+    function filterCategory(category){
+      state.category = category;
+      $("#categoryFilter").value = category;
+      applyFilters();
+    }
+
+    // Sorting
+    function sortProducts(list){
+      const sorted = [...list];
+      switch(state.sortBy){
+        case 'priceAsc': return sorted.sort((a,b)=>a.price-b.price);
+        case 'priceDesc': return sorted.sort((a,b)=>b.price-a.price);
+        case 'nameAsc': return sorted.sort((a,b)=>a.name.localeCompare(b.name));
+        default: return sorted; // relevance (no-op for this static list)
+      }
+    }
+
+    // Apply filters
+    function applyFilters(){
+      const min = Number($("#minPrice").value) || 0;
+      const max = Number($("#maxPrice").value) || Infinity;
+      state.minPrice = min;
+      state.maxPrice = max;
+      state.category = $("#categoryFilter").value;
+      state.sortBy = $("#sortBy").value;
+
+      const filtered = products.filter(p=>{
+        const catOk = (state.category==='all' || p.category===state.category);
+        const priceOk = (p.price>=state.minPrice && p.price<=state.maxPrice);
+        const q = state.query.trim().toLowerCase();
+        const queryOk = !q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+        return catOk && priceOk && queryOk;
+      });
+
+      const sorted = sortProducts(filtered);
+      displayProducts(sorted);
+    }
+
+    // Reset filters
+    function resetFilters(){
+      state = {...state, category:'all', minPrice:0, maxPrice:Infinity, sortBy:'relevance', query:''};
+      $("#categoryFilter").value = 'all';
+      $("#minPrice").value = '';
+      $("#maxPrice").value = '';
+      $("#sortBy").value = 'relevance';
+      $("#searchInput").value = '';
+      displayProducts(products);
+    }
+
+    // Search
+    function searchProducts(){
+      state.query = $("#searchInput").value.toLowerCase();
+      applyFilters();
+    }
+
+    // Cart
+    function addToCart(productId){
+      const product = products.find(p=>p.id===productId);
+      let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+      const i = cart.findIndex(item=>item.id===productId);
+      if(i>-1){ cart[i].quantity += 1; }
+      else { cart.push({...product, quantity:1}); }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      alert(`${product.name} added to cart!`);
+    }
+
+    function updateCartCount(){
+      let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+      const totalQty = cart.reduce((sum,item)=> sum + (item.quantity||0), 0);
+      $("#cartCount").textContent = totalQty;
+    }
+
+    function viewCart(){
+      location.href = "cart.html";
+    }
+
+    function buyNow(productId){
+      addToCart(productId);
+      location.href = "cart.html";
+    }
+
+    function logout(){
+  alert("Logged out successfully.");
+  location.href = "login.html";  // Replace with your login page path
+}
+
+
+    // Categories toggle
+    (function setupCategoriesToggle(){
+      const btn = $("#showCategories");
+      const list = $("#categoryList");
+      btn.addEventListener("click", ()=>{
+        const hidden = list.classList.toggle("hidden");
+        btn.setAttribute("aria-expanded", String(!hidden));
+        btn.textContent = hidden ? "Categories" : "Hide Categories";
+      });
+      document.addEventListener("click",(e)=>{
+        if(!list.contains(e.target) && e.target!==btn && !list.classList.contains("hidden")){
+          list.classList.add("hidden");
+          btn.setAttribute("aria-expanded","false");
+          btn.textContent = "Categories";
+        }
+      });
+    })();
+
+    // Carousel
+    (function setupCarousel(){
+      const carousel = document.getElementById("carousel");
+      const imgs = [...carousel.querySelectorAll("img")];
+      const dotsWrap = document.getElementById("carouselDots");
+      let i = 0, t;
+
+      function renderDots(){
+        dotsWrap.innerHTML = imgs.map((_,idx)=> `<button class="dot${idx===i?' active':''}" aria-label="Go to slide ${idx+1}" data-idx="${idx}"></button>`).join("");
+      }
+      function setActive(idx){
+        imgs.forEach((im, k)=> im.classList.toggle("active", k===idx));
+        i = idx; renderDots();
+      }
+      function next(){ setActive((i+1)%imgs.length); }
+      function start(){ t = setInterval(next, 4000); }
+      function stop(){ clearInterval(t); }
+
+      dotsWrap.addEventListener("click",(e)=>{
+        const b = e.target.closest(".dot");
+        if(!b) return;
+        stop(); setActive(Number(b.dataset.idx)); start();
+      });
+
+      renderDots();
+      start();
+    })();
+
+    // Popup
+    function closePopup(){
+      document.getElementById("popupBackdrop").style.display = "none";
+      sessionStorage.setItem("welcomeShown","1");
+    }
+    function openPopup(){
+      document.getElementById("popupBackdrop").style.display = "grid";
+    }
+
+    // Events
+    document.addEventListener("DOMContentLoaded", ()=>{
+      displayProducts(products);
+      updateCartCount();
+
+      if(!sessionStorage.getItem("welcomeShown")) openPopup();
+
+      document.getElementById("searchBtn").addEventListener("click", searchProducts);
+
+      document.getElementById("searchInput").addEventListener("keydown", (e)=>{
+        if(e.key==="Enter"){ searchProducts(); }
+      });
+
+      document.getElementById("searchInput").addEventListener("input", debounce(searchProducts, 300));
+
+      document.getElementById("categoryFilter").addEventListener("change", applyFilters);
+      document.getElementById("sortBy").addEventListener("change", applyFilters);
+    });
+
+    // Close popup on Escape
+    document.addEventListener("keydown",(e)=>{
+      if(e.key==="Escape"){
+        const backdrop = document.getElementById("popupBackdrop");
+        if(backdrop && backdrop.style.display==="grid") closePopup();
+      }
+    });
+  </script>
+</body>
+</html>

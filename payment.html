@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secure Payment - BuildSmart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background: #f3f3f3; padding: 20px; }
+    .container { width: 60%; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0,0,0,0.2); }
+    h2 { text-align: center; color: #0070E0; margin-bottom: 10px; }
+    .timer { color: red; text-align: center; font-size: 14px; margin-bottom: 15px; }
+    .payment-options { padding: 20px; }
+    .option { padding: 12px; margin: 5px 0; border: 1px solid #ddd; border-radius: 5px; display: flex; align-items: center; cursor: pointer; transition: 0.3s; }
+    .option:hover { background: #f8f8f8; }
+    .option input { margin-right: 10px; }
+    .summary { background: #f8f8f8; padding: 15px; border-radius: 5px; margin-top: 20px; }
+    .summary p { display: flex; justify-content: space-between; }
+    .pay-btn { width: 100%; padding: 12px; background: #0070E0; color: white; font-size: 16px; border: none; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+    .pay-btn:hover { background: #005bb5; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Secure Payment</h2>
+    <p class="timer">Complete payment in <span id="countdown">14:59</span></p>
+
+    <div class="payment-options">
+      <label class="option">
+        <input type="radio" name="payment" value="googlepay" checked />
+        <i class="fab fa-google-pay"></i> Google Pay
+      </label>
+      <label class="option">
+        <input type="radio" name="payment" value="phonepe" />
+        <i class="fas fa-mobile-alt"></i> PhonePe
+      </label>
+      <label class="option">
+        <input type="radio" name="payment" value="upi" />
+        <i class="fas fa-qrcode"></i> Pay by UPI ID
+      </label>
+      <label class="option">
+        <input type="radio" name="payment" value="card" />
+        <i class="fas fa-credit-card"></i> Credit / Debit Card
+      </label>
+      <label class="option">
+        <input type="radio" name="payment" value="netbanking" />
+        <i class="fas fa-university"></i> Net Banking
+      </label>
+    </div>
+
+    <div class="summary">
+      <p><strong>Price (items):</strong> ₹<span id="cart-total">0</span></p>
+      <p><strong>Delivery Charges:</strong> <span style="color: green;">FREE</span></p>
+      <p><strong>Platform Fee:</strong> ₹3</p>  
+      <hr>
+      <p><strong>Total Payable:</strong> <strong>₹<span id="final-total">0</span></strong></p>
+    </div>
+
+    <button class="pay-btn" id="proceedToPayButton">Proceed to Pay</button>
+  </div>
+
+  <script>
+     document.getElementById('proceedToPayButton').addEventListener('click', function() {
+      // Redirect to standalone.html page on click
+      window.location.href = 'sandalone.html';
+    });
+
+    const checkoutCart = JSON.parse(localStorage.getItem("checkoutCart")) || [];
+    let cartTotal = 0;
+    checkoutCart.forEach(item => {
+      cartTotal += item.price * item.quantity;
+    });
+    const platformFee = 3;
+    let finalTotal = cartTotal + platformFee;
+
+    document.getElementById("cart-total").innerText = cartTotal.toFixed(2);
+    document.getElementById("final-total").innerText = finalTotal.toFixed(2);
+
+    let timerDuration = 14 * 60 + 59;
+    const countdownElem = document.getElementById("countdown");
+    const timerInterval = setInterval(() => {
+      const minutes = Math.floor(timerDuration / 60);
+      const seconds = timerDuration % 60;
+      countdownElem.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2,'0')}`;
+      timerDuration--;
+      if(timerDuration < 0) {
+        clearInterval(timerInterval);
+        alert("Payment time expired. Please restart the order.");
+        window.location.href = "cart.html";
+      }
+    }, 1000);
+
+    
+
+    function payWithRazorpay(amount) {
+      var options = {
+        key: "YOUR_RAZORPAY_KEY",
+        amount: amount * 100,
+        currency: "INR",
+        name: "BuildSmart",
+        description: "Purchase Payment",
+        handler: function(response) {
+          window.location.href = `store_payment.php?payment_id=${response.razorpay_payment_id}&amount=${amount}`;
+        },
+        prefill: { email: "", contact: "" },
+        theme: { color: "#0070E0" }
+      };
+      var rzp = new Razorpay(options);
+      rzp.open();
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+{
+  "products": [
+    {
+      "id": 101,
+      "name": "UltraTech OPC 53 Grade Cement (50 kg)",
+      "category": "cement",
+      "price": 380,
+      "unit": "bag",
+      "image": "cement_ultratech_53.png",
+      "description": "Ordinary Portland Cement 53 grade for high strength structural work.",
+      "brand": "UltraTech",
+      "sku": "UT-OPC53-50",
+      "specs": {
+        "Grade": "OPC 53",
+        "Bag Weight": "50 kg",
+        "Initial Setting Time": "30+ minutes",
+        "Compressive Strength (28d)": "53 MPa"
+      }
+    },
+    {
+      "id": 102,
+      "name": "ACC PPC Cement (50 kg)",
+      "category": "cement",
+      "price": 360,
+      "unit": "bag",
+      "image": "cement_acc_ppc.png",
+      "description": "Portland Pozzolana Cement suitable for masonry and plastering.",
+      "brand": "ACC",
+      "sku": "ACC-PPC-50",
+      "specs": {
+        "Type": "PPC",
+        "Bag Weight": "50 kg",
+        "Fineness": "300 m²/kg"
+      }
+    },
+    {
+      "id": 201,
+      "name": "Red Clay Bricks (Class A)",
+      "category": "bricks",
+      "price": 10,
+      "unit": "piece",
+      "image": "brick_red_classA.png",
+      "description": "Standard size burnt clay bricks, Class A, suitable for load-bearing walls.",
+      "brand": "Generic",
+      "sku": "RB-CL-A",
+      "specs": {
+        "Size": "230 x 110 x 75 mm",
+        "Compressive Strength": "10.5 MPa",
+        "Water Absorption": "< 15%"
+      }
+    },
+    {
+      "id": 202,
+      "name": "Concrete Solid Blocks (6 inch)",
+      "category": "bricks",
+      "price": 45,
+      "unit": "piece",
+      "image": "block_concrete_6in.png",
+      "description": "High density solid concrete blocks for faster walling and better acoustics.",
+      "brand": "Generic",
+      "sku": "CB-6IN",
+      "specs": {
+        "Size": "400 x 200 x 150 mm",
+        "Density": "1800 kg/m³",
+        "Grade": "AAC/Concrete"
+      }
+    },
+    {
+      "id": 301,
+      "name": "TMT Steel Bars Fe500D (12 mm)",
+      "category": "steel",
+      "price": 69,
+      "unit": "kg",
+      "image": "steel_tmt_fe500d_12mm.png",
+      "description": "High strength ductile TMT bars Fe500D suitable for RCC structures.",
+      "brand": "TATA Tiscon",
+      "sku": "TMT-12-500D",
+      "specs": {
+        "Grade": "Fe500D",
+        "Dia": "12 mm",
+        "YS": "500 MPa",
+        "Elongation": "≥ 16%"
+      }
+    },
+    {
+      "id": 302,
+      "name": "Mild Steel Binding Wire (20 Gauge)",
+      "category": "steel",
+      "price": 82,
+      "unit": "kg",
+      "image": "steel_binding_wire_20g.png",
+      "description": "MS annealed binding wire for rebar tying.",
+      "brand": "Generic",
+      "sku": "BW-20G-MS",
+      "specs": {
+        "Gauge": "20",
+        "Dia": "0.9 mm",
+        "Coil Weight": "20–25 kg"
+      }
+    },
+    {
+      "id": 401,
+      "name": "River Sand (Washed)",
+      "category": "aggregates",
+      "price": 1600,
+      "unit": "ton",
+      "image": "sand_river_washed.png",
+      "description": "Clean, graded river sand for plastering and concrete.",
+      "brand": "Generic",
+      "sku": "RS-W-1T",
+      "specs": {
+        "Fineness Modulus": "2.2–2.6",
+        "Silt Content": "< 3%",
+        "Moisture": "As supplied"
+      }
+    },
+    {
+      "id": 402,
+      "name": "Crushed Aggregate 20 mm",
+      "category": "aggregates",
+      "price": 1200,
+      "unit": "ton",
+      "image": "aggregate_20mm.png",
+      "description": "Angular crushed stone aggregate for RCC.",
+      "brand": "Generic",
+      "sku": "AG-20-1T",
+      "specs": {
+        "Size": "20 mm",
+        "Specific Gravity": "2.65",
+        "Flakiness Index": "< 15%"
+      }
+    },
+    {
+      "id": 501,
+      "name": "uPVC Plumbing Pipe (3/4 in, Sch 40)",
+      "category": "plumbing",
+      "price": 165,
+      "unit": "meter",
+      "image": "pipe_upvc_34_sch40.png",
+      "description": "Corrosion-resistant uPVC pipe for domestic water supply.",
+      "brand": "Astral",
+      "sku": "UPVC-34-S40",
+      "specs": {
+        "Nominal Size": "3/4 inch",
+        "Schedule": "SCH 40",
+        "Pressure Rating": "PN 10"
+      }
+    },
+    {
+      "id": 601,
+      "name": "Electrical Copper Wire FRLS (1.5 sqmm)",
+      "category": "electrical",
+      "price": 950,
+      "unit": "roll",
+      "image": "wire_cu_frls_1_5.png",
+      "description": "Flame Retardant Low Smoke copper wire suitable for domestic wiring.",
+      "brand": "Polycab",
+      "sku": "CU-FRLS-1.5",
+      "specs": {
+        "Conductor": "99.9% Cu",
+        "Insulation": "FRLS PVC",
+        "Length": "90 m roll"
+      }
+    },
+    {
+      "id": 701,
+      "name": "Acrylic Exterior Paint (20 L)",
+      "category": "paint",
+      "price": 3600,
+      "unit": "bucket",
+      "image": "paint_acrylic_ext_20l.png",
+      "description": "Weatherproof, anti-fungal exterior acrylic emulsion.",
+      "brand": "Asian Paints",
+      "sku": "AP-EXT-20",
+      "specs": {
+        "Finish": "Matte",
+        "Coverage": "4–5 m²/L/coat",
+        "Dry Time": "30 min (touch)"
+      }
+    },
+    {
+      "id": 801,
+      "name": "Integral Waterproofing Compound (1 kg)",
+      "category": "chemicals",
+      "price": 145,
+      "unit": "pack",
+      "image": "waterproof_compound_1kg.png",
+      "description": "Liquid waterproofing admixture for concrete and mortar.",
+      "brand": "Dr. Fixit",
+      "sku": "DF-WPC-1",
+      "specs": {
+        "Dosage": "200 mL per 50 kg cement",
+        "Form": "Liquid",
+        "Standards": "IS 2645"
+      }
+    }
+  ]
+}
